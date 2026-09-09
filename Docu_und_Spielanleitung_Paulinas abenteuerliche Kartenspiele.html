@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dokumentation und Spielanleitung – Kartenspiel-Projekt</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      max-width: 980px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #222;
+      background: #fff;
+    }
+    h1, h2, h3 { color: #1f3b5b; }
+    .box {
+      border: 1px solid #cfcfcf;
+      background: #f8f8f8;
+      padding: 14px 16px;
+      margin: 16px 0;
+      border-radius: 6px;
+    }
+    .hint {
+      border-left: 4px solid #1f3b5b;
+      background: #f5f9fd;
+      padding: 10px 14px;
+      margin: 16px 0;
+    }
+    code, pre { font-family: Consolas, "Courier New", monospace; }
+    pre {
+      background: #f4f4f4;
+      border: 1px solid #ddd;
+      padding: 12px;
+      overflow-x: auto;
+      border-radius: 6px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 12px 0 20px 0;
+    }
+    th, td {
+      border: 1px solid #cfcfcf;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eef3f8; }
+    ul li, ol li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <h1>Dokumentation und Spielanleitung</h1>
+  <p><strong>Projekt:</strong> Abenteuerliche Kartenspiele in C++</p>
+  <p><strong>Name/Matrikelnummer:</strong> Paulina Heuchel Torres/12325239</p>
+
+  <h2>1. Ziel des Programms</h2>
+  <p>
+    Dieses Programm ist eine kleine Kartenspiel-Sammlung für das Terminal. Beim Start wird ein Spiel
+    ausgewählt. Danach wird festgelegt, wie viele Spieler teilnehmen, ob ein Spieler ein Mensch oder
+    ein AI-Spieler ist und welchen Namen die Spieler tragen. Anschließend wird das gewählte Spiel
+    direkt im Terminal gespielt. Kurz gesagt: Karten, Konsole und gelegentliche kleine Tragödien,
+    wenn die AI genau die Karte spielt, die man selbst gern gehabt hätte.
+  </p>
+
+  <h2>2. Enthaltene Spiele</h2>
+  <table>
+    <tr>
+      <th>Spiel</th>
+      <th>Beschreibung</th>
+    </tr>
+    <tr>
+      <td>Die Schlacht der farblosen Zahlen</td>
+      <td>Es gibt keinen Farbzwang. Jeder darf frei spielen. Die höchste Karte gewinnt den Stich.</td>
+    </tr>
+    <tr>
+      <td>Der Eid der Farben</td>
+      <td>Die erste Karte bestimmt die Farbe. Wer diese Farbe auf der Hand hat, muss sie bedienen. Die höchste Karte dieser Farbe gewinnt.</td>
+    </tr>
+    <tr>
+      <td>Der Fluch der Zwei</td>
+      <td>Grundsätzlich gewinnt die höchste Karte. Die 2 Herz und die 2 Karo sind jedoch Sonderkarten und schlagen alle anderen Karten.</td>
+    </tr>
+    <tr>
+      <td>Der Koenigstrumpf</td>
+      <td>Zu Beginn wird zufällig eine Trumpffarbe festgelegt. Spieler müssen die Startfarbe bedienen, wenn sie diese besitzen. Trumpfkarten schlagen alle anderen Farben.</td>
+    </tr>
+  </table>
+
+  <h3>Besonderheit von „Der Koenigstrumpf“</h3>
+  <p>
+    Beim Spiel <strong>Der Koenigstrumpf</strong> wird für jede neue Partie zufällig eine Trumpffarbe
+    gewählt, zum Beispiel Herz, Karo, Pik oder Kreuz. Diese Trumpffarbe gilt für das gesamte Spiel.
+    Wenn in einem Stich mindestens eine Trumpfkarte gespielt wird, gewinnt die höchste Trumpfkarte.
+    Wenn kein Trumpf im Stich liegt, gewinnt wie üblich die höchste Karte der Startfarbe. Wer also
+    leichtsinnig eine starke Karte opfert, darf sich anschließend feierlich über sein eigenes
+    Taktikgenie wundern.
+  </p>
+
+  <h2>3. Spielerarten</h2>
+  <ul>
+    <li><strong>Mensch:</strong> Der Spieler wählt selbst eine Karte aus.</li>
+    <li><strong>AI:</strong> Der Computer spielt automatisch eine erlaubte Karte.</li>
+  </ul>
+
+  <h2>4. Steuerung während des Spiels</h2>
+  <table>
+    <tr>
+      <th>Eingabe</th>
+      <th>Funktion</th>
+    </tr>
+    <tr>
+      <td>Zahl, z. B. <code>0</code></td>
+      <td>Spielt die Karte mit diesem Index aus der Hand.</td>
+    </tr>
+    <tr>
+      <td><code>h</code></td>
+      <td>Zeigt Hilfe und die Regeln des aktuell gewählten Spiels.</td>
+    </tr>
+    <tr>
+      <td><code>t</code></td>
+      <td>Zeigt den aktuellen Stich, den Spielstand und die bisherigen Rundensieger.</td>
+    </tr>
+    <tr>
+      <td><code>q</code></td>
+      <td>Beendet das laufende Spiel.</td>
+    </tr>
+  </table>
+
+  <div class="hint">
+    <strong>Hinweis:</strong> Bei mehreren menschlichen Spielern wird der Bildschirm vor einem Zug
+    geleert, damit nur die eigene Hand sichtbar ist. Das schützt vor Schummeln, spontaner Neugier
+    und familiären Diskussionen über Fairness.
+  </div>
+
+  <h2>5. Projektdateien</h2>
+  <p>Wichtige Dateien des Projekts:</p>
+  <ul>
+    <li><code>main.cpp</code> – Einstiegspunkt, Menü, Spielerauswahl und Neustart eines Spiels</li>
+    <li><code>game.cpp</code> / <code>game.hpp</code> – Spielablauf, Austeilen, Stichabfolge und Gewinnerermittlung</li>
+    <li><code>player.cpp</code> / <code>player.hpp</code> – menschliche Spieler, AI-Spieler und Eingabelogik</li>
+    <li><code>ruleset.hpp</code> – Basisklasse für Regeln</li>
+    <li><code>ruleset.cpp</code> – gemeinsame Standardlogik für Regelwerke</li>
+    <li><code>ruleset_simple.cpp</code> / <code>ruleset_simple.hpp</code> – einfache Spielvarianten</li>
+    <li><code>ruleset_super2.cpp</code> / <code>ruleset_super2.hpp</code> – Spielvariante mit Sonderregel für Zweien</li>
+    <li><code>ruleset_trump.cpp</code> / <code>ruleset_trump.hpp</code> – Spielvariante mit zufälligem Trumpf</li>
+    <li><code>card.cpp</code> / <code>card.hpp</code> – einzelne Karte</li>
+    <li><code>card_pile.cpp</code> / <code>card_pile.hpp</code> – Kartenstapel und Handkarten</li>
+    <li><code>trick.cpp</code> / <code>trick.hpp</code> – aktueller Stich</li>
+    <li><code>gamestate.hpp</code> – aktueller Spielzustand, Spielstand und Namen der Spieler</li>
+  </ul>
+
+  <h2>6. Aufbau des Programms in einfacher Form</h2>
+  <ul>
+    <li><strong>main.cpp</strong> startet das Programm und fragt alle Einstellungen ab.</li>
+    <li><strong>Game</strong> verwaltet das eigentliche Spiel.</li>
+    <li><strong>RuleSet</strong> legt fest, welche Regeln gelten.</li>
+    <li><strong>Player</strong> steht für einen Menschen oder eine AI.</li>
+    <li><strong>Card</strong>, <strong>CardPile</strong> und <strong>Trick</strong> bilden die Grunddaten für Karten, Hände und Stiche.</li>
+  </ul>
+
+  <h2>7. Programm im Terminal kompilieren und starten</h2>
+  <p>
+    Diese Anleitung erklärt Schritt für Schritt, wie das Programm über PowerShell oder ein Terminal
+    kompiliert und gestartet wird.
+  </p>
+
+  <div class="box">
+    <strong>Voraussetzung:</strong> Ein C++-Compiler muss installiert sein, zum Beispiel
+    <code>g++</code>. Außerdem sollte die Projektstruktur so aussehen:
+<pre>Kartenspiel_Projekt/
+├── include/
+└── src/</pre>
+  </div>
+
+  <h3>Schritt 1: Terminal oder PowerShell öffnen</h3>
+  <p>Öffne ein Terminal-Fenster. Unter Windows kann dafür PowerShell verwendet werden.</p>
+
+  <h3>Schritt 2: In den Projektordner wechseln</h3>
+  <p>Wechsle in den Ordner, in dem sich die Unterordner <code>include</code> und <code>src</code> befinden.</p>
+  <pre>cd "C:[Pfad]\Kartenspiel_Projekt"</pre>
+
+  <h3>Schritt 3: Das Programm kompilieren</h3>
+  <p>Gib folgenden Befehl ein:</p>
+  <pre>g++ -std=c++17 -Iinclude src/*.cpp -o kartenspiel</pre>
+
+  <p>Bedeutung des Befehls:</p>
+  <ul>
+    <li><code>g++</code> startet den Compiler</li>
+    <li><code>-std=c++17</code> verwendet den C++17-Standard</li>
+    <li><code>-Iinclude</code> zeigt an, wo die Header-Dateien liegen</li>
+    <li><code>src/*.cpp</code> kompiliert alle C++-Quelldateien im Ordner <code>src</code></li>
+    <li><code>-o kartenspiel</code> erstellt die Ausgabedatei <code>kartenspiel.exe</code></li>
+  </ul>
+
+  <h3>Schritt 4: Das Programm starten</h3>
+  <p>Nach erfolgreicher Kompilierung kann das Programm so gestartet werden:</p>
+  <pre>.\kartenspiel.exe</pre>
+
+  <h3>Schritt 5: Im Menü ein Spiel auswählen</h3>
+  <ol>
+    <li>Gewünschtes Spiel auswählen, zum Beispiel auch <strong>Der Koenigstrumpf</strong></li>
+    <li>Anzahl der Spieler festlegen</li>
+    <li>Für jeden Spieler Mensch oder AI wählen</li>
+    <li>Optional einen eigenen Namen eingeben</li>
+    <li>Spiel starten</li>
+  </ol>
+
+  <h3>Schritt 6: Während des Spiels Eingaben machen</h3>
+  <p>
+    Während des Spiels zeigt das Programm die Handkarten mit Index an. Eine Karte wird gespielt,
+    indem ihr Index eingegeben wird. Mit <code>h</code> wird Hilfe angezeigt, mit <code>t</code>
+    der aktuelle Status und mit <code>q</code> kann das Spiel beendet werden.
+  </p>
+
+  <h3>Schritt 7: Nach dem Spiel erneut spielen oder beenden</h3>
+  <p>
+    Nach dem Ende eines Spiels fragt das Programm, ob ein neues Spiel gestartet werden soll.
+    Mit <code>j</code> wird erneut das Hauptmenü geöffnet. Mit <code>n</code> wird das Programm beendet.
+  </p>
+
+  <h2>8. Beispiel für einen typischen Ablauf</h2>
+  <ol>
+    <li>Programm kompilieren</li>
+    <li><code>.\kartenspiel.exe</code> ausführen</li>
+    <li>Spiel 4 = Der Koenigstrumpf auswählen</li>
+    <li>4 Spieler festlegen</li>
+    <li>Spieler 0 = Mensch, Name: Maria</li>
+    <li>Spieler 1 = AI, Name: BotMax</li>
+    <li>Spieler 2 = AI</li>
+    <li>Spieler 3 = Mensch, Name: Alex</li>
+    <li>Spiel spielen</li>
+    <li>Sich kurz über einen verlorenen Trumpfstich ärgern</li>
+    <li>Am Ende neues Spiel starten oder Programm beenden</li>
+  </ol>
+  <h2>9. Fazit</h2>
+  <p>
+    Das Projekt verbindet mehrere Kartenspiel-Regelwerke in einer gemeinsamen Struktur. Durch die
+    Trennung von Spielablauf, Regeln und Spielern bleibt das Programm gut erweiterbar und gleichzeitig
+    einfach im Terminal bedienbar. Es bietet eine kleine, aber feine Sammlung von Kartenspielen, die sowohl für Menschen als auch für die AI-Spieler Spaß machen. Wer weiß, vielleicht wird es in Zukunft noch mehr Spiele geben – oder sogar die Möglichkeit, eigene Regeln zu definieren. Bis dahin bleibt es ein unterhaltsames Projekt für alle, die gerne Karten spielen und C++ programmieren.
+  </p>
+
+</body>
+</html>
